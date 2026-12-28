@@ -37,6 +37,10 @@ jobs:
           unzip -q docs.zip
           mkdir -p site
           cp -r subrouter-docs-website/. site/
+          # Web fix inline-data
+          sed -i '/assets\/inline-data\.js/d' site/index.html
+          rm -f site/assets/inline-data.js
+          ! grep -q 'inline-data' site/index.html
           touch site/.nojekyll
           test -f site/index.html
           du -sh site
