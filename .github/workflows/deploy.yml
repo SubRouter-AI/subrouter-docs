@@ -28,11 +28,11 @@ jobs:
       - name: Download and unpack docs package
         run: |
           set -euo pipefail
-          curl -fL -o part-aa "https://muse.ai/files/1469758746218677/1163336672980992/nhlnfar26f38g9ckqppmcazc/docs.zip.part-aa"
-          curl -fL -o part-ab "https://muse.ai/files/1469758746218677/2223072891580354/hnx54a46e2aaom6vdz7g92wm/docs.zip.part-ab"
-          curl -fL -o part-ac "https://muse.ai/files/1469758746218677/1202185595560963/f02tj8tbjkp9xfn2zqbc4ac0/docs.zip.part-ac"
-          curl -fL -o part-ad "https://muse.ai/files/1469758746218677/29848971384758722/fbj4gtteqrtldgy9rsjnsb54/docs.zip.part-ad"
-          curl -fL -o part-ae "https://muse.ai/files/1469758746218677/1786706716424542/uv86htdvmqn8i7urbqm5hzko/docs.zip.part-ae"
+          curl -fL -o part-aa "https://muse.ai/files/1469758746218677/4564748567174324/sqgzvkb0os09eyrru4gidcvd/docs.zip.part-00"
+          curl -fL -o part-ab "https://muse.ai/files/1469758746218677/1929011441882495/2es88ognlwzq10wxn7uo0gyj/docs.zip.part-01"
+          curl -fL -o part-ac "https://muse.ai/files/1469758746218677/1659308378606330/qt2n898mip28hp0akcop35qg/docs.zip.part-02"
+          curl -fL -o part-ad "https://muse.ai/files/1469758746218677/1217584980604947/gj9u4jvodol7m3dg5ykqevdy/docs.zip.part-03"
+          curl -fL -o part-ae "https://muse.ai/files/1469758746218677/1538572251504717/mqeszux1z2sti8c9lrtlvp52/docs.zip.part-04"
           cat part-aa part-ab part-ac part-ad part-ae > docs.zip
           unzip -q docs.zip
           mkdir -p site
