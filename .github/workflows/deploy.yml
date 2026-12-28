@@ -1,0 +1,50 @@
+name: Deploy SubRouter Docs to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Download and unpack docs package
+        run: |
+          set -euo pipefail
+          curl -fL -o part-aa "https://muse.ai/files/1469758746218677/1163336672980992/nhlnfar26f38g9ckqppmcazc/docs.zip.part-aa"
+          curl -fL -o part-ab "https://muse.ai/files/1469758746218677/2223072891580354/hnx54a46e2aaom6vdz7g92wm/docs.zip.part-ab"
+          curl -fL -o part-ac "https://muse.ai/files/1469758746218677/1202185595560963/f02tj8tbjkp9xfn2zqbc4ac0/docs.zip.part-ac"
+          curl -fL -o part-ad "https://muse.ai/files/1469758746218677/29848971384758722/fbj4gtteqrtldgy9rsjnsb54/docs.zip.part-ad"
+          curl -fL -o part-ae "https://muse.ai/files/1469758746218677/1786706716424542/uv86htdvmqn8i7urbqm5hzko/docs.zip.part-ae"
+          cat part-aa part-ab part-ac part-ad part-ae > docs.zip
+          unzip -q docs.zip
+          mkdir -p site
+          cp -r subrouter-docs-website/. site/
+          touch site/.nojekyll
+          test -f site/index.html
+          du -sh site
+          find site -type f | wc -l
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
