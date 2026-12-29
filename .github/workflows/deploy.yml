@@ -28,14 +28,14 @@ jobs:
       - name: Download and unpack docs package
         run: |
           set -euo pipefail
-          curl -fL -o part-00 "https://muse.ai/files/1469758746218677/4213972572240922/etq9w4l9v15tj9amlw2n42p0/docs.zip.part-00"
-          curl -fL -o part-01 "https://muse.ai/files/1469758746218677/1881956089617249/qnbz7nmq5pso89lbpw4pzxdu/docs.zip.part-01"
-          curl -fL -o part-02 "https://muse.ai/files/1469758746218677/1726245225862365/5z91n2tv59vsza1n3hj8j68h/docs.zip.part-02"
-          curl -fL -o part-03 "https://muse.ai/files/1469758746218677/1503112801987732/sr8sdhapyju7ynufmv0wslrs/docs.zip.part-03"
-          curl -fL -o part-04 "https://muse.ai/files/1469758746218677/1838656824054867/iqsrscubjpvtvv5s4vzkrf5r/docs.zip.part-04"
-          curl -fL -o part-05 "https://muse.ai/files/1469758746218677/1664386955422265/hmmre9drcrvmcb54c39t7u3j/docs.zip.part-05"
+          curl -fL -o part-00 "https://muse.ai/files/1469758746218677/2291244251739483/v04eokya5d75eh4xilcd735j/docs.zip.part-00"
+          curl -fL -o part-01 "https://muse.ai/files/1469758746218677/1194086226335921/kgbgecbss6byglw5737q9ufh/docs.zip.part-01"
+          curl -fL -o part-02 "https://muse.ai/files/1469758746218677/1181207387884539/yjv9pmfru8zutggfu6vnwh1r/docs.zip.part-02"
+          curl -fL -o part-03 "https://muse.ai/files/1469758746218677/1733840011685191/myvts0brkidq5hyrsfn60nt8/docs.zip.part-03"
+          curl -fL -o part-04 "https://muse.ai/files/1469758746218677/2058806248133088/zxg5njrc69k51ismwz9vflk1/docs.zip.part-04"
+          curl -fL -o part-05 "https://muse.ai/files/1469758746218677/1634460698451097/ydh11sehn153m2qw3zktajw9/docs.zip.part-05"
           cat part-00 part-01 part-02 part-03 part-04 part-05 > docs.zip
-          echo "9104c99c40e0eda329c156b6f23b7de3c5152b8543bf7ed7ffa181836cfc9453  docs.zip" | sha256sum -c -
+          echo "744ce2170d6c7694cb75208d3bb78a8c994ba3058edda3c4dce59fe0891830b1  docs.zip" | sha256sum -c -
           unzip -q docs.zip
           mkdir -p site
           cp -r subrouter-docs-website/. site/
